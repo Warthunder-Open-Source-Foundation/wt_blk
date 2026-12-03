@@ -47,6 +47,7 @@
 //! |0x03|SLIM|A BLK like FAT, but with all strings outlined to the nm|
 //! |0x04|SLIM_ZST|Same as SLIM, but ZSTD compressed|
 //! |0x05|SLIM_ZSTD_DICT|Same as SLIM, but ZSTD compressed using the dict|
+//! |0x06|FAT_DEDUP|Same as FAT, but each block has an explicit reference to its fields for deduplication|
 //!
 //! ### Name reference
 //! Whenever a String is used in the name-map or field-map, this layout applies.
@@ -245,7 +246,7 @@ pub fn unpack_blk(
 		offset = 1;
 	};
 
-	let parsed = parse_blk(&file[offset..], file_type.is_slim(), nm)?;
+	let parsed = parse_blk(&file[offset..], file_type.is_slim(), file_type == FileType::FAT_DEDUP, nm)?;
 	Ok(parsed)
 }
 

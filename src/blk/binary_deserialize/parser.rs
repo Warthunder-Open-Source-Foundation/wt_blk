@@ -15,11 +15,13 @@ use crate::blk::{
 	leb128::uleb128,
 	name_map::NameMap,
 };
+use crate::blk::file::FileType;
 
 /// Lowest-level function which unpacks BLK to [`crate::blk::blk_structure::BlkField`]
 pub fn parse_blk(
 	file: &[u8],
 	is_slim: bool,
+	dedup: bool,
 	shared_name_map: Option<Arc<NameMap>>,
 ) -> Result<BlkField, ParseError> {
 	#[cfg(feature = "instrument_binary_blk")]
@@ -163,7 +165,8 @@ pub fn parse_blk(
 			let (offset, blocks_count) = uleb128(&block_info[block_ptr..]).unwrap();
 			block_ptr += offset;
 
-			let first_block_id = if blocks_count > 0 {
+			// TODO: Impl
+			let first_block_id = if blocks_count > 0 || dedup {
 				let (offset, first_block_id) = uleb128(&block_info[block_ptr..]).unwrap();
 				block_ptr += offset;
 				Some(first_block_id)

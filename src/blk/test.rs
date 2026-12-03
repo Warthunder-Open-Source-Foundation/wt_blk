@@ -31,7 +31,7 @@ use crate::blk::{
 #[test]
 fn fat_blk() {
 	let file = fs::read("./samples/section_fat.blk").unwrap();
-	let output = parse_blk(&file[1..], false, None).unwrap();
+	let output = parse_blk(&file[1..], false, false, None).unwrap();
 	let expected = make_strict_test();
 	assert_eq!(expected, output)
 }
@@ -39,7 +39,7 @@ fn fat_blk() {
 #[test]
 fn netfile() {
 	let file = fs::read("./samples/encoded_11.blk").unwrap();
-	let output = parse_blk(&file[1..], false, None).unwrap();
+	let output = parse_blk(&file[1..], false, false, None).unwrap();
 	assert_eq!(
 		output
 			.pointer("slogan")
@@ -54,7 +54,7 @@ fn netfile() {
 #[test]
 fn fat_blk_router_probe() {
 	let file = fs::read("./samples/route_prober.blk").unwrap();
-	let _output = parse_blk(&file, false, None).unwrap();
+	let _output = parse_blk(&file, false, false, None).unwrap();
 }
 
 /// the rendist file is *very* large for a BLK file, so this test is best for optimizing single-run executions
@@ -83,6 +83,7 @@ fn slim_zstd_rendist() {
 	let parsed = parse_blk(
 		&file[offset..],
 		file_type.is_slim(),
+		false,
 		Some(Arc::new(shared_name_map)),
 	)
 	.unwrap();
@@ -100,7 +101,7 @@ fn slim_blk() {
 
 	let shared_name_map = NameMap::from_encoded_file(&nm).unwrap();
 	let start = Instant::now();
-	let output = parse_blk(&file[1..], true, Some(Arc::new(shared_name_map))).unwrap();
+	let output = parse_blk(&file[1..], true, false, Some(Arc::new(shared_name_map))).unwrap();
 	println!("{:?}", start.elapsed());
 	println!("{:?}", output.estimate_size());
 }

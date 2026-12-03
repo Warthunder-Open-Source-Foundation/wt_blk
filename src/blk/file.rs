@@ -17,40 +17,44 @@ pub enum FileType {
 	SLIM_ZSTD     = 0x04,
 	/// Same as SLIM_ZSTD, but with a ZSTD dictionary
 	SLIM_ZST_DICT = 0x05,
+	/// Like FAT, but with each field always having a param_offset
+	FAT_DEDUP = 0x06,
 }
 
+use FileType::*;
 impl FileType {
 	pub fn from_byte(input: u8) -> Result<Self, ParseError> {
 		match input {
-			0x00 => Ok(Self::BBF),
-			0x01 => Ok(Self::FAT),
-			0x02 => Ok(Self::FAT_ZSTD),
-			0x03 => Ok(Self::SLIM),
-			0x04 => Ok(Self::SLIM_ZSTD),
-			0x05 => Ok(Self::SLIM_ZST_DICT),
+			0x00 => Ok(BBF),
+			0x01 => Ok(FAT),
+			0x02 => Ok(FAT_ZSTD),
+			0x03 => Ok(SLIM),
+			0x04 => Ok(SLIM_ZSTD),
+			0x05 => Ok(SLIM_ZST_DICT),
+			0x06 => Err(ParseError::Custom("BLK_DEDUP not implemented yet. Comment on https://github.com/Warthunder-Open-Source-Foundation/wt_blk/issues/32 if you encounter this".to_owned())),
 			_ => Err(ParseError::UnrecognizedBlkHeader { header: input }),
 		}
 	}
 
 	pub fn is_slim(&self) -> bool {
 		match self {
-			FileType::SLIM => true,
-			FileType::SLIM_ZSTD => true,
-			FileType::SLIM_ZST_DICT => true,
-			_ => false,
+			SLIM => true,
+			SLIM_ZSTD => true,
+			SLIM_ZST_DICT => true,
+			FAT | FAT_ZSTD | FAT_DEDUP | BBF => false,
 		}
 	}
 
 	pub fn is_zstd(&self) -> bool {
 		match self {
-			FileType::FAT_ZSTD => true,
-			FileType::SLIM_ZSTD => true,
-			FileType::SLIM_ZST_DICT => true,
-			_ => false,
+			FAT_ZSTD => true,
+			SLIM_ZSTD => true,
+			SLIM_ZST_DICT => true,
+			FAT | FAT_DEDUP | BBF | SLIM => false,
 		}
 	}
 
 	pub fn needs_dict(&self) -> bool {
-		*self == FileType::SLIM_ZST_DICT
+		*self == SLIM_ZST_DICT
 	}
 }
