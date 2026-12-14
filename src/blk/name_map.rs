@@ -1,4 +1,4 @@
-use std::{io::Read, isize, iter::once, ops::Add, sync::Arc};
+use std::{io::Read, iter::once, ops::Add, sync::Arc};
 
 use color_eyre::{Report, eyre::ContextCompat};
 use itertools::Itertools;

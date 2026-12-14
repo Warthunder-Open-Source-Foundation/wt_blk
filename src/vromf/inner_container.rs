@@ -113,7 +113,7 @@ pub fn decode_inner_vromf(file: &[u8], validate: bool) -> Result<Vec<File>, Repo
 		0x20 => false,
 		0x30 => true,
 		_ => {
-			bail!("Unknown digest header {:X}", names_header[0])
+			bail!("Unknown digest header {:X}", names_header[0]);
 		},
 	};
 
@@ -225,7 +225,7 @@ pub fn encode_inner_vromf(files: Vec<File>, digest_header: u8) -> Result<Vec<u8>
 		0x20 => false,
 		0x30 => true,
 		_ => {
-			bail!("Unknown digest header {:X}", digest_header)
+			bail!("Unknown digest header {:X}", digest_header);
 		},
 	};
 

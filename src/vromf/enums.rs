@@ -1,6 +1,6 @@
 use std::fmt::{Display, Formatter};
 
-use color_eyre::{Report, eyre::bail};
+use color_eyre::{Report, eyre::eyre};
 use serde::{Deserialize, Serialize};
 
 #[derive(Copy, Clone, Ord, PartialOrd, Eq, PartialEq, Hash, Debug, Serialize, Deserialize)]
@@ -44,7 +44,7 @@ impl TryFrom<u32> for HeaderType {
 		return match value {
 			0x73465256 => Ok(Self::VRFS),
 			0x78465256 => Ok(Self::VRFX),
-			_ => bail!("Unknown header type: {value:X}"),
+			_ => Err(eyre!("Unknown header type: {value:X}")),
 		};
 	}
 }
@@ -90,7 +90,7 @@ impl TryFrom<u32> for PlatformType {
 			0x43500000 => Ok(Self::Pc),
 			0x534F6900 => Ok(Self::Ios),
 			0x646E6100 => Ok(Self::Android),
-			_ => bail!("Unknown platform {value:X}"),
+			_ => Err(eyre!("Unknown platform {value:X}")),
 		};
 	}
 }
@@ -143,7 +143,7 @@ impl TryFrom<u8> for Packing {
 			0x10 => Ok(Self::ZSTD_OBFS_NOCHECK),
 			0x20 => Ok(Self::PLAIN),
 			0x30 => Ok(Self::ZSTD_OBFS),
-			_ => bail!("Unknown packing type: {value:X}"),
+			_ => Err(eyre!("Unknown packing type: {value:X}")),
 		};
 	}
 }

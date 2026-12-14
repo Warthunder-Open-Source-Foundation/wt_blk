@@ -143,7 +143,7 @@ impl BlkField {
 		match self {
 			BlkField::Value(_k, _v) => {
 				if let Some(needle) = current_search {
-					bail!("{needle} is a value, not a struct")
+					bail!("{needle} is a value, not a struct");
 				} else {
 					Ok(self.clone())
 				}
@@ -155,9 +155,9 @@ impl BlkField {
 							return value.pointer_internal(pointers);
 						}
 					}
-					bail!("{search} is not contained in {k}")
+					bail!("{search} is not contained in {k}");
 				} else {
-					bail!("key is not contained in {}", self.get_name())
+					bail!("key is not contained in {}", self.get_name());
 				}
 			},
 		}

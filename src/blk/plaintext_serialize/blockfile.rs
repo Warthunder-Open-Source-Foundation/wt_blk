@@ -51,7 +51,7 @@ impl BlkField {
 			BlkField::Merged(..) => {
 				bail!(
 					"Attempted to parse merged array in blk-text function (array type is not available in the BLK format)"
-				)
+				);
 			},
 		}
 	}

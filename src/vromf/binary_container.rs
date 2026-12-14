@@ -248,7 +248,7 @@ pub fn encode_bin_vromf(input: &[u8], meta: Metadata) -> Result<Vec<u8>, Report>
 mod test {
 	use std::fs;
 
-	use crate::vromf::binary_container::{encode_bin_vromf, decode_bin_vromf};
+	use crate::vromf::binary_container::{decode_bin_vromf, encode_bin_vromf};
 
 	#[test]
 	fn decode_compressed() {
